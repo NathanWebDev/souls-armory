@@ -44,7 +44,7 @@ describe("Home", () => {
 
   it("shows the empty message when nothing matches", async () => {
     getAllItems.mockResolvedValue([]);
-    await renderHome({ game: "Demon Souls" });
+    await renderHome({ game: "Demon's Souls" });
     expect(screen.getByText("No items for this game yet.")).toBeInTheDocument();
     expect(screen.queryByTestId("tiles")).not.toBeInTheDocument();
   });

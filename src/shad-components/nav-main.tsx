@@ -1,5 +1,6 @@
 "use client"
 
+import Image, { type StaticImageData } from "next/image"
 import { useRouter, useSearchParams } from "next/navigation"
 import { 
   type Icon 
@@ -19,7 +20,7 @@ export function NavMain({
   items: {
     title: string
     url: string
-    icon?: Icon
+    icon?: Icon | StaticImageData
   }[]
 }) {
   const router = useRouter()
@@ -49,7 +50,9 @@ export function NavMain({
                 isActive={activeGame === item.title}
                 onClick={() => toggleGame(item.title)}
               >
-                {item.icon && <item.icon />}
+                {item.icon && ("src" in item.icon
+                  ? <Image src={item.icon} alt="" className="size-4" />
+                  : <item.icon />)}
                 <span>{item.title}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>

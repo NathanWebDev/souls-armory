@@ -475,7 +475,7 @@ async function seed() {
   await upsertItem({
     id: "blueblood-sword",
     title: "Blueblood Sword",
-    gameTitle: "Demon Souls",
+    gameTitle: "Demon's Souls",
     imgUrl: "https://demonssouls.wiki.fextralife.com/file/Demons-Souls/blueblood_sword_weapon_demons_souls_wiki_guide_200px.png",
     type: "Straight Sword",
     rating: 4,
@@ -494,7 +494,7 @@ async function seed() {
   await upsertItem({
     id: "meat-cleaver",
     title: "Meat Cleaver",
-    gameTitle: "Demon Souls",
+    gameTitle: "Demon's Souls",
     imgUrl: "https://demonssouls.wiki.fextralife.com/file/Demons-Souls/meat_cleaver_weapon_demons_souls_wiki_guide_200px.png",
     type: "Axe",
     rating: 3,
@@ -513,7 +513,7 @@ async function seed() {
   await upsertItem({
     id: "crescent-falchion",
     title: "Crescent Falchion",
-    gameTitle: "Demon Souls",
+    gameTitle: "Demon's Souls",
     imgUrl: "https://demonssouls.wiki.fextralife.com/file/Demons-Souls/crescent_falchion_weapon_demons_souls_wiki_guide_200px.png",
     type: "Curved Sword",
     rating: 5,
@@ -532,7 +532,7 @@ async function seed() {
   await upsertItem({
     id: "dragon-bone-smasher",
     title: "Dragon Bone Smasher",
-    gameTitle: "Demon Souls",
+    gameTitle: "Demon's Souls",
     imgUrl: "https://demonssouls.wiki.fextralife.com/file/Demons-Souls/dragon_bone_smasher_weapon_demons_souls_wiki_guide_200px.png",
     type: "Ultra Greatsword",
     rating: 5,
@@ -551,7 +551,7 @@ async function seed() {
   await upsertItem({
     id: "storm-ruler",
     title: "Storm Ruler",
-    gameTitle: "Demon Souls",
+    gameTitle: "Demon's Souls",
     imgUrl: "https://demonssouls.wiki.fextralife.com/file/Demons-Souls/storm_ruler_weapon_demons_souls_wiki_guide_200px.png",
     type: "Greatsword",
     rating: 5,
