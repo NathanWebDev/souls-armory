@@ -2,15 +2,10 @@
 
 import * as React from "react"
 import {
-  IconChartBar,
-  IconDashboard,
-  IconFolder,
   IconFlame,
-  IconListDetails,
-  IconUsers,
   IconSun,
   IconMoon
-} from "@tabler/icons-react"
+} from "@tabler/icons-react" 
 
 import { NavMain } from "@/shad-components/nav-main"
 import { NavUser } from "@/shad-components/nav-user"
@@ -24,38 +19,44 @@ import {
   SidebarMenuItem,
 } from "@/shad-components/ui/sidebar"
 import { ThemeSwitcher } from "./theme-switcher"
+import EldenRingIcon from "@/../public/icons/Elden Ring Icon.ico"
+import BloodborneIcon from "@/../public/icons/Bloodborne Icon.ico"
+import DarkSouls3Icon from "@/../public/icons/Dark Souls 3 Icon.ico"
+import DarkSouls2Icon from "@/../public/icons/Dark Souls 2 Icon.ico"
+import DarkSouls1Icon from "@/../public/icons/Dark Souls 1 Icon.ico"
+import DemonSoulsIcon from "@/../public/icons/Demon Souls Icon.ico"
 
 const data = {
   navMain: [
     {
       title: "Elden Ring",
       url: "#",
-      icon: IconDashboard,
+      icon: EldenRingIcon,
     },
     {
       title: "Bloodborne",
       url: "#",
-      icon: IconListDetails,
+      icon: BloodborneIcon,
     },
     {
       title: "Dark Souls 3",
       url: "#",
-      icon: IconChartBar,
+      icon: DarkSouls3Icon,
     },
     {
       title: "Dark Souls 2",
       url: "#",
-      icon: IconFolder,
+      icon: DarkSouls2Icon,
     },
     {
       title: "Dark Souls 1",
       url: "#",
-      icon: IconUsers,
+      icon: DarkSouls1Icon,
     },
     {
-      title: "Demon Souls",
+      title: "Demon's Souls",
       url: "#",
-      icon: IconUsers,
+      icon: DemonSoulsIcon,
     }
   ],
   themeSwitcher: [
