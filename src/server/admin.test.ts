@@ -6,6 +6,7 @@ const recomputeRating = vi.hoisted(() => vi.fn());
 const rows = vi.hoisted(() => vi.fn());
 const where = vi.hoisted(() => vi.fn());
 const del = vi.hoisted(() => vi.fn(() => ({ where })));
+const batch = vi.hoisted(() => vi.fn());
 
 vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 vi.mock("@/lib/admin", () => ({ requireAdmin }));
@@ -15,6 +16,7 @@ vi.mock("@/db/drizzle", () => ({
   db: {
     select: () => ({ from: () => ({ innerJoin: () => ({ where: rows }), where: vi.fn() }) }),
     delete: del,
+    batch,
   },
 }));
 
@@ -29,6 +31,7 @@ describe("admin actions", () => {
     rows.mockResolvedValue([target]);
     where.mockResolvedValue(undefined);
     banUser.mockResolvedValue(undefined);
+    batch.mockResolvedValue([]);
   });
 
   it.each([banReportedUser, deleteReportedReview, ignoreReports])("rejects non-admins", async (action) => {
@@ -68,6 +71,13 @@ describe("admin actions", () => {
       message: 'Deleted the review "Bad" by Tarnished.',
     });
     expect(recomputeRating).toHaveBeenCalledWith("i1");
+    expect(batch).toHaveBeenCalledTimes(1);
+  });
+
+  it("reports a failure when the delete and rating update cannot be saved together", async () => {
+    batch.mockRejectedValue(new Error("boom"));
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    await expect(deleteReportedReview("r1")).resolves.toEqual({ success: false, message: "Could not delete the review." });
   });
 
   it("ignores reports without touching the review rating", async () => {
