@@ -4,8 +4,8 @@ import { validateProfileUpdate } from "./avatar";
 
 describe("validateProfileUpdate", () => {
   beforeEach(() => {
-    vi.stubEnv("S3_BUCKET", "souls-bucket");
-    vi.stubEnv("S3_REGION", "us-east-1");
+    vi.stubEnv("S3_STORAGE_S3_BUCKET_NAME", "souls-bucket");
+    vi.stubEnv("S3_STORAGE_AWS_REGION", "us-east-1");
     vi.stubEnv("S3_PUBLIC_URL_BASE", "");
   });
 

@@ -3,9 +3,10 @@
 import { headers } from "next/headers";
 import { S3Client } from "@aws-sdk/client-s3";
 import { createPresignedPost } from "@aws-sdk/s3-presigned-post";
+import { awsCredentialsProvider } from "@vercel/functions/oidc";
 
 import { auth } from "@/lib/auth";
-import { AVATAR_MAX_BYTES, AVATAR_TYPES, getAvatarPublicBase } from "@/lib/avatar";
+import { AVATAR_MAX_BYTES, AVATAR_TYPES, getAvatarPublicBase, getS3Config } from "@/lib/avatar";
 
 let s3Client: S3Client | undefined
 
@@ -20,9 +21,9 @@ export const getAvatarUpload = async (contentType: string) => {
         return { success: false as const, message: "Please choose a PNG, JPEG or WebP image." }
     }
 
-    const { S3_BUCKET, S3_REGION } = process.env
+    const { bucket, region, roleArn } = getS3Config()
 
-    if (!S3_BUCKET || !S3_REGION) {
+    if (!bucket || !region) {
         return { success: false as const, message: "Picture uploads are not configured yet." }
     }
 
@@ -30,8 +31,8 @@ export const getAvatarUpload = async (contentType: string) => {
         // One fixed key per user, so a new picture replaces the old file instead of piling up.
         const key = `avatars/${session.user.id}/avatar`
 
-        const { url, fields } = await createPresignedPost((s3Client ??= new S3Client({ region: S3_REGION })), {
-            Bucket: S3_BUCKET,
+        const { url, fields } = await createPresignedPost((s3Client ??= new S3Client({ region, credentials: roleArn ? awsCredentialsProvider({ roleArn }) : undefined })), {
+            Bucket: bucket,
             Key: key,
             Fields: { "Content-Type": contentType },
             Conditions: [
