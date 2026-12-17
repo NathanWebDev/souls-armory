@@ -22,7 +22,34 @@ describe("validateProfileUpdate", () => {
 
   it("allows a picture from the bucket's avatars folder", () => {
     const image = "https://souls-bucket.s3.us-east-1.amazonaws.com/avatars/user-1/avatar?v=1";
-    expect(validateProfileUpdate({ image })).toBeNull();
+    expect(validateProfileUpdate({ image }, "user-1")).toBeNull();
+  });
+
+  it("rejects a picture from another user's folder, including a longer id with the same start", () => {
+    expect(
+      validateProfileUpdate({ image: "https://souls-bucket.s3.us-east-1.amazonaws.com/avatars/user-2/avatar" }, "user-1")
+    ).toMatch(/uploaded through/);
+    expect(
+      validateProfileUpdate({ image: "https://souls-bucket.s3.us-east-1.amazonaws.com/avatars/user-10/avatar" }, "user-1")
+    ).toMatch(/uploaded through/);
+  });
+
+  it("rejects any picture when there is no user id", () => {
+    expect(
+      validateProfileUpdate({ image: "https://souls-bucket.s3.us-east-1.amazonaws.com/avatars/user-1/avatar" })
+    ).toMatch(/uploaded through/);
+  });
+
+  it("ignores a missing or null picture", () => {
+    expect(validateProfileUpdate({ image: null })).toBeNull();
+    expect(validateProfileUpdate({ image: undefined })).toBeNull();
+  });
+
+  it("allows a name of 2 to 30 characters and rejects 1 or 31", () => {
+    expect(validateProfileUpdate({ name: "ab" })).toBeNull();
+    expect(validateProfileUpdate({ name: "x".repeat(30) })).toBeNull();
+    expect(validateProfileUpdate({ name: "a" })).toBe("Username must be at least 2 characters");
+    expect(validateProfileUpdate({ name: "x".repeat(31) })).toBe("Username must be at less than 30 characters");
   });
 
   it("allows removing the picture", () => {
@@ -38,9 +65,9 @@ describe("validateProfileUpdate", () => {
 
   it("uses S3_PUBLIC_URL_BASE when it is set", () => {
     vi.stubEnv("S3_PUBLIC_URL_BASE", "https://cdn.example.com");
-    expect(validateProfileUpdate({ image: "https://cdn.example.com/avatars/u/avatar?v=1" })).toBeNull();
+    expect(validateProfileUpdate({ image: "https://cdn.example.com/avatars/u/avatar?v=1" }, "u")).toBeNull();
     expect(
-      validateProfileUpdate({ image: "https://souls-bucket.s3.us-east-1.amazonaws.com/avatars/u/avatar" })
+      validateProfileUpdate({ image: "https://souls-bucket.s3.us-east-1.amazonaws.com/avatars/u/avatar" }, "u")
     ).toMatch(/uploaded through/);
   });
 });
