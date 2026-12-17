@@ -40,6 +40,7 @@ export const auth = betterAuth({
         "/forget-password": emailRateLimit,
         "/request-password-reset": emailRateLimit,
         "/send-verification-email": emailRateLimit,
+        "/sign-up/email": emailRateLimit,
         "/delete-user": emailRateLimit
       }
     },

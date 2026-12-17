@@ -13,7 +13,6 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "./ui/form"
-import { signUp } from "../server/users"
 
 import { createAuthClient } from "better-auth/client"
 import Image from "next/image"
@@ -46,12 +45,16 @@ export function SignUpForm({
   })
  
   async function onSubmit(values: z.infer<typeof signUpFormSchema>) {
-    const { success, message } = await signUp(values.email, values.password, values.username);
+    const { error } = await authClient.signUp.email({
+      email: values.email,
+      password: values.password,
+      name: values.username,
+    });
 
-    if (success) {
-      toast.success(message as string);
+    if (error) {
+      toast.error(error.message || "An error occurred during sign up.");
     } else {
-      toast.error(message as string);
+      toast.success("Account created! Please check your email to verify your account.");
     }
   }
 
