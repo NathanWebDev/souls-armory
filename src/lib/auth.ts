@@ -116,6 +116,9 @@ export const auth = betterAuth({
     },
     databaseHooks: {
       user: {
+        create: {
+          before: checkProfileUpdate
+        },
         update: {
           before: checkProfileUpdate
         }
