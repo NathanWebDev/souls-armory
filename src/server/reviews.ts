@@ -68,8 +68,10 @@ export const addReview = async (input: { itemId: string; rating: number; title: 
             return { success: false as const, message: "You have already reviewed this weapon." }
         }
 
-        await db.insert(review).values({ itemId, userId: session.user.id, rating, title, body })
-        await recomputeRating(itemId)
+        await db.batch([
+            db.insert(review).values({ itemId, userId: session.user.id, rating, title, body }),
+            recomputeRating(itemId),
+        ])
 
         return { success: true as const }
     } catch (error) {
@@ -93,17 +95,17 @@ export const updateReview = async (input: { id: string; rating: number; title: s
     const { id, rating, title, body } = parsed.data
 
     try {
-        const [updated] = await db
-            .update(review)
-            .set({ rating, title, body })
-            .where(and(eq(review.id, id), eq(review.userId, session.user.id)))
-            .returning({ itemId: review.itemId })
+        const owned = and(eq(review.id, id), eq(review.userId, session.user.id))
+        const [existing] = await db.select({ itemId: review.itemId }).from(review).where(owned)
 
-        if (!updated) {
+        if (!existing) {
             return { success: false as const, message: "You can only edit your own reviews." }
         }
 
-        await recomputeRating(updated.itemId)
+        await db.batch([
+            db.update(review).set({ rating, title, body }).where(owned),
+            recomputeRating(existing.itemId),
+        ])
 
         return { success: true as const }
     } catch (error) {
@@ -125,16 +127,17 @@ export const deleteReview = async (reviewId: string) => {
     }
 
     try {
-        const [deleted] = await db
-            .delete(review)
-            .where(and(eq(review.id, parsed.data), eq(review.userId, session.user.id)))
-            .returning({ itemId: review.itemId })
+        const owned = and(eq(review.id, parsed.data), eq(review.userId, session.user.id))
+        const [existing] = await db.select({ itemId: review.itemId }).from(review).where(owned)
 
-        if (!deleted) {
+        if (!existing) {
             return { success: false as const, message: "You can only delete your own reviews." }
         }
 
-        await recomputeRating(deleted.itemId)
+        await db.batch([
+            db.delete(review).where(owned),
+            recomputeRating(existing.itemId),
+        ])
 
         return { success: true as const }
     } catch (error) {

@@ -5,12 +5,13 @@ const hasReviewed = vi.hoisted(() => vi.fn());
 const values = vi.hoisted(() => vi.fn());
 const insert = vi.hoisted(() => vi.fn(() => ({ values })));
 const update = vi.hoisted(() => vi.fn(() => ({ set: () => ({ where: () => Promise.resolve() }) })));
+const batch = vi.hoisted(() => vi.fn());
 
 vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 vi.mock("@/lib/auth", () => ({ auth: { api: { getSession } } }));
 vi.mock("@/lib/review-routes", () => ({ hasReviewed }));
 const selected = vi.hoisted(() => vi.fn());
-vi.mock("@/db/drizzle", () => ({ db: { insert, update, select: () => ({ from: () => ({ where: selected }) }) } }));
+vi.mock("@/db/drizzle", () => ({ db: { insert, update, batch, select: () => ({ from: () => ({ where: selected }) }) } }));
 
 import { addReview, reportReview } from "./reviews";
 
@@ -22,6 +23,7 @@ describe("addReview", () => {
     getSession.mockResolvedValue({ user: { id: "u1" } });
     hasReviewed.mockResolvedValue(false);
     values.mockResolvedValue(undefined);
+    batch.mockResolvedValue([]);
   });
 
   it("rejects signed-out users", async () => {
@@ -44,6 +46,13 @@ describe("addReview", () => {
     await expect(addReview(input)).resolves.toEqual({ success: true });
     expect(values).toHaveBeenCalledWith({ ...input, userId: "u1" });
     expect(update).toHaveBeenCalled();
+    expect(batch).toHaveBeenCalledTimes(1);
+  });
+
+  it("reports a failure when the review and rating update cannot be saved together", async () => {
+    batch.mockRejectedValue(new Error("boom"));
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    await expect(addReview(input)).resolves.toEqual({ success: false, message: "Could not save your review." });
   });
 });
 
