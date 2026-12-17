@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { headers } from "next/headers";
 import Image from "next/image";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/shad-components/ui/card";
-import ItemNotFound from "@/app/components/item-not-found/page";
+import ItemNotFound from "@/app/components/item-not-found/item-not-found";
 import { Separator } from "@/shad-components/ui/separator";
 import ReviewFormGate from "@/app/components/review/review-form-gate";
 import ReviewList from "@/app/components/review/review-list";
@@ -10,7 +10,7 @@ import ReviewSkeleton from "@/app/components/review/review-skeleton";
 import { auth } from "@/lib/auth";
 import { Toaster } from "@/shad-components/ui/sonner";
 
-import StarContainer from "../../components/star-container/page";
+import StarContainer from "../../components/star-container/star-container";
 import { getFullCard } from "@/lib/item-routes";
 
 interface PageProps {

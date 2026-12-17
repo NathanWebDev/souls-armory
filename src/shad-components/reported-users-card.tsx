@@ -8,7 +8,7 @@ import { banReportedUser, deleteReportedReview, ignoreReports } from "@/server/a
 import { Button } from "@/shad-components/ui/button"
 
 import { formRules } from "@/app/components/form-rules"
-import StarContainer from "@/app/components/star-container/page"
+import StarContainer from "@/app/components/star-container/star-container"
 import type { ReportedReview } from "@/lib/review-routes"
 import { Avatar, AvatarFallback, AvatarImage } from "@/shad-components/ui/avatar"
 import { Card, CardContent } from "@/shad-components/ui/card"

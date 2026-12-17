@@ -1,6 +1,6 @@
 import { db } from '@/db/drizzle';
 import { schema } from '@/db/schema';
-import { ItemCard } from '../app/components/item/page';
+import { ItemCard } from '../app/components/item/item';
 import { CardProps } from '@/app/item-card/[id]/page';
 import { eq } from 'drizzle-orm';
 

@@ -15,7 +15,7 @@ vi.mock("@/shad-components/nav-user", () => ({
   routingHandeler: (...args: unknown[]) => routingHandeler(...args),
 }));
 
-import SearchBar from "./page";
+import SearchBar from "./search-bar";
 
 const commands = [
   { value: "dark-moon-greatsword", label: "Dark Moon Greatsword", gameTitle: "Elden Ring" },

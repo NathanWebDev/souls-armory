@@ -6,7 +6,7 @@ const getAllItems = vi.fn();
 vi.mock("../../lib/item-routes", () => ({
   getAllItems: (...args: unknown[]) => getAllItems(...args),
 }));
-vi.mock("@/app/components/item/page", () => ({
+vi.mock("@/app/components/item/item", () => ({
   default: ({ itemTileData }: { itemTileData: { id: string }[] }) => (
     <div data-testid="tiles">{itemTileData.length}</div>
   ),
