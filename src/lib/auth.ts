@@ -34,6 +34,9 @@ const emailRateLimit = {
 }
 
 export const auth = betterAuth({
+    onAPIError: {
+      errorURL: "/user/error"
+    },
     rateLimit: {
       storage: "database",
       customRules: {

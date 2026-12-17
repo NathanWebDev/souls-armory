@@ -8,10 +8,16 @@ export const AVATAR_TYPES: Record<string, string> = {
     "image/webp": "webp",
 }
 
-export function getAvatarPublicBase() {
-    const { S3_BUCKET, S3_REGION, S3_PUBLIC_URL_BASE } = process.env
+export function getS3Config() {
+    const { S3_STORAGE_S3_BUCKET_NAME: bucket, S3_STORAGE_AWS_REGION: region, S3_STORAGE_AWS_ROLE_ARN: roleArn } = process.env
 
-    return S3_PUBLIC_URL_BASE || `https://${S3_BUCKET}.s3.${S3_REGION}.amazonaws.com`
+    return { bucket, region, roleArn }
+}
+
+export function getAvatarPublicBase() {
+    const { bucket, region } = getS3Config()
+
+    return process.env.S3_PUBLIC_URL_BASE || `https://${bucket}.s3.${region}.amazonaws.com`
 }
 
 export function validateProfileUpdate(data: { name?: unknown; description?: unknown; image?: unknown }, userId?: string) {
