@@ -1,6 +1,6 @@
 import { Separator } from "@/shad-components/ui/separator"
 import { SidebarTrigger } from "@/shad-components/ui/sidebar"
-import SearchBar from "@/app/components/search-bar/page"
+import SearchBar from "@/app/components/search-bar/search-bar"
 import { getSearchBarItems } from "@/lib/item-routes"
 
 export interface SearchItems {

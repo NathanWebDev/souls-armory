@@ -1,5 +1,5 @@
 import { getAllItems } from "../../lib/item-routes"
-import ItemTileContainer from "@/app/components/item/page"
+import ItemTileContainer from "@/app/components/item/item"
 
 interface HomeProps {
   searchParams: Promise<{ game?: string | string[] }>

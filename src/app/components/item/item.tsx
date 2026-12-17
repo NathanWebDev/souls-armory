@@ -1,7 +1,7 @@
 import { Item, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/shad-components/ui/item";
 import Image from "next/image";
 
-import StarContainer from "../star-container/page";
+import StarContainer from "../star-container/star-container";
 
 export interface ItemCard {
     id: string,
