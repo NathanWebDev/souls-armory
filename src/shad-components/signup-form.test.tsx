@@ -2,13 +2,12 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const signUp = vi.hoisted(() => vi.fn());
+const signUpEmail = vi.hoisted(() => vi.fn());
 const toast = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
 
 vi.mock("sonner", () => ({ toast }));
-vi.mock("../server/users", () => ({ signUp }));
 vi.mock("better-auth/client", () => ({
-  createAuthClient: () => ({ signIn: { social: vi.fn() } }),
+  createAuthClient: () => ({ signIn: { social: vi.fn() }, signUp: { email: signUpEmail } }),
 }));
 
 import { SignUpForm } from "./signup-form";
@@ -22,27 +21,35 @@ async function submit() {
 
 describe("SignUpForm", () => {
   beforeEach(() => {
-    signUp.mockReset();
+    signUpEmail.mockReset();
     toast.success.mockReset();
     toast.error.mockReset();
   });
 
-  it("creates the account and shows the server's success message", async () => {
-    signUp.mockResolvedValue({ success: true, message: "Account created!" });
+  it("creates the account and tells the user to check their email", async () => {
+    signUpEmail.mockResolvedValue({ data: {}, error: null });
     render(<SignUpForm />);
     await submit();
 
-    await waitFor(() => expect(toast.success).toHaveBeenCalledWith("Account created!"));
-    expect(signUp).toHaveBeenCalledWith("n@example.com", "password123", "nathan");
+    await waitFor(() => expect(toast.success).toHaveBeenCalledWith(expect.stringContaining("verify")));
+    expect(signUpEmail).toHaveBeenCalledWith({ email: "n@example.com", password: "password123", name: "nathan" });
   });
 
-  it("shows the server's error message when sign up fails", async () => {
-    signUp.mockResolvedValue({ success: false, message: "User already exists" });
+  it("shows the error message when sign up fails", async () => {
+    signUpEmail.mockResolvedValue({ data: null, error: { message: "Too many requests. Please try again later." } });
     render(<SignUpForm />);
     await submit();
 
-    await waitFor(() => expect(toast.error).toHaveBeenCalledWith("User already exists"));
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith("Too many requests. Please try again later."));
     expect(toast.success).not.toHaveBeenCalled();
+  });
+
+  it("falls back to a generic message when the error has none", async () => {
+    signUpEmail.mockResolvedValue({ data: null, error: { message: "" } });
+    render(<SignUpForm />);
+    await submit();
+
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith("An error occurred during sign up."));
   });
 
   it("rejects a too-short password before calling the server", async () => {
@@ -53,6 +60,6 @@ describe("SignUpForm", () => {
     await userEvent.click(screen.getByRole("button", { name: "Sign up" }));
 
     expect(await screen.findByText("Password must be at least 8 characters")).toBeInTheDocument();
-    expect(signUp).not.toHaveBeenCalled();
+    expect(signUpEmail).not.toHaveBeenCalled();
   });
 });
