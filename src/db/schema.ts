@@ -81,7 +81,7 @@ export const verification = pgTable("verification", {
 
 export const rateLimit = pgTable("rateLimit", {
   id: text("id").primaryKey(),
-  key: text("key").notNull(),
+  key: text("key").notNull().unique(),
   count: integer("count").notNull(),
   lastRequest: bigint("last_request", { mode: "number" }).notNull(),
 });
@@ -158,4 +158,4 @@ export const reviewReport = pgTable(
   (t) => [unique().on(t.reviewId, t.reporterId)],
 );
 
-export const schema = { user, session, account, verification, item, review, reviewVote, reviewReport };
+export const schema = { user, session, account, verification, rateLimit, item, review, reviewVote, reviewReport };
