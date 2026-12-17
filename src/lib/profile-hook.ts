@@ -5,7 +5,7 @@ import { validateProfileUpdate } from "@/lib/avatar"
 
 export async function checkProfileUpdate<T extends Record<string, unknown>>(
     user: T,
-    context?: { path?: string }
+    context?: { path?: string } | null
 ) {
     if (context?.path === "/update-user") {
         const message = validateProfileUpdate(user)
